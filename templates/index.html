@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BigQuery Release Notes Hub</title>
+  <meta name="description" content="A modern dashboard to view, filter, and share Google Cloud BigQuery release updates.">
+  
+  <!-- Font and Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header Area -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo-area">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <div class="title-meta">
+            <h1>BigQuery Release Notes</h1>
+            <p>Stay up to date with Google Cloud's data warehouse releases</p>
+          </div>
+        </div>
+
+        <div class="action-area">
+          <button id="refresh-btn" class="btn btn-primary" aria-label="Refresh release notes">
+            <span class="btn-text">Refresh Feed</span>
+            <span id="spinner" class="spinner hidden"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controls Panel -->
+    <section class="controls-panel" aria-label="Filters and Search">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" placeholder="Search release updates..." aria-label="Search updates">
+      </div>
+      
+      <div class="filter-chips" id="filter-chips">
+        <button class="chip active" data-type="all">All Updates</button>
+        <button class="chip" data-type="Feature">Features</button>
+        <button class="chip" data-type="Announcement">Announcements</button>
+        <button class="chip" data-type="Issue">Issues / Deprecations</button>
+      </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div id="status-container" class="status-container hidden">
+        <!-- Dynically filled status/error info -->
+      </div>
+      
+      <div class="release-grid" id="release-grid">
+        <!-- Release notes cards loaded dynamically -->
+      </div>
+    </main>
+
+    <!-- Floating Tweet Bar (shows when an update is selected) -->
+    <div id="tweet-bar" class="tweet-bar hidden">
+      <div class="tweet-bar-content">
+        <div class="tweet-preview-info">
+          <span class="label">Selected Update:</span>
+          <span class="preview-text" id="selected-preview">No update selected</span>
+        </div>
+        <div class="tweet-actions">
+          <button id="cancel-selection" class="btn btn-secondary">Clear</button>
+          <button id="tweet-btn" class="btn btn-accent">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <span>Tweet Update</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
